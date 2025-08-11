@@ -1,0 +1,12 @@
+version: '3.8'
+services:
+  nginx:
+    build:
+      context: .
+      # context: ./nginx
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    volumes:
+      - ./out:/usr/share/nginx/html:ro # Mount the Next.js static output
+    restart: always
