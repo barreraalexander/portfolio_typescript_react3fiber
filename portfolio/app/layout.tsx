@@ -1,7 +1,31 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 
+import {
+    Roboto_Slab,
+    Montserrat
+} from 'next/font/google';
+
+const roboto_slab = Roboto_Slab({
+    subsets: ['latin'],
+    display: 'swap', // Recommended for better performance and less layout shift
+    variable: '--font-roboto-slab', // Define a CSS variable name
+});
+
+const montserrat = Montserrat({
+    weight: ['300', '400', '500', '700'], // Specify desired weights
+    subsets: ['latin'],
+    display: 'swap', // Optimizes font loading
+    variable: '--font-montserrat', // Define a CSS variable name
+});
+
+
+
+
+
+import "./globals.css";
+import "./base_css/typography.css"
 
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
@@ -35,7 +59,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-        <body className={`${geistSans.variable} ${geistMono.variable}`}>
+        <body
+            className={
+                `
+                ${geistSans.variable}
+                ${geistMono.variable}
+                ${roboto_slab.variable}
+                ${montserrat.variable}
+                `}>
             <AddBootstrap />
             <Header/>
             {children}

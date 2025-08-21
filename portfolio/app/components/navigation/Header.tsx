@@ -34,13 +34,17 @@ export default function Header(){
             <div className="time-container">
                 <p> Miami, FL {currentTime}</p>
             </div>
-            <div className='d-none d-md-block'>
-                <p>
-                    Barrera
-                </p>
+            <div className='d-none d-md-block typo-3'>
+                <h1>
+                    BARRERA
+                </h1>
             </div>
             <div>
-                <a href="www.google.com" target="_blank">
+                <a
+                    href={`tel:9548828507`}
+                    target="_blank"
+                    className="link"
+                >
                     954-882-8507
                 </a>
             </div>

@@ -1,8 +1,7 @@
 "use client";
 import styles from "./page.module.css";
 
-import { Canvas } from '@react-three/fiber';
-import { Box } from '@react-three/drei';
+import { AppContextProvider } from "./appData";
 
 import Hero from "./components/Hero";
 
@@ -10,10 +9,12 @@ import Hero from "./components/Hero";
 
 export default function Home() {
     return (
+    <AppContextProvider>
     <div className={styles.page}>
         <main>
             <Hero/>
         </main>
     </div>
+    </AppContextProvider>
   );
 }
